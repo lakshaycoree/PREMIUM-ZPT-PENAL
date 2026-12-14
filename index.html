@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Demo</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#fff;color:#222;
+}
+.container{
+ max-width:500px;margin:auto;padding:55px 24px;
+}
+h1{text-align:center;font-size:34px;margin:30px 0 65px}
+.tabs{display:flex;border-bottom:1px solid #eee}
+.tab{
+ width:50%;padding:15px 2px;text-align:center;
+ color:#999;cursor:pointer;
+}
+.tab.active{color:#111;border-bottom:3px solid #111;font-weight:bold}
+input{
+ width:100%;padding:20px;margin-top:20px;
+ border:0;border-radius:22px;background:#f4f4f4;
+ font-size:16px;outline:none;
+}
+button{
+ width:100%;padding:19px;margin-top:20px;
+ border:0;border-radius:22px;font-size:16px;
+ cursor:pointer;
+}
+.primary{background:#ccc;color:white}
+.secondary{background:white;border:1px solid #ddd}
+.forgot{text-align:center;margin-top:45px;color:#444}
+.admin{
+ display:none;margin-top:60px;border-top:1px solid #ddd;
+ padding-top:20px;
+}
+.user{
+ background:#f5f5f5;padding:15px;
+ border-radius:12px;margin-top:12px;
+}
+.note{font-size:12px;color:#888;text-align:center;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Log in</h1>
+
+<div class="tabs">
+<div class="tab active" onclick="switchTab('email',this)">Email or username</div>
+<div class="tab" onclick="switchTab('phone',this)">Phone number</div>
+</div>
+
+<input id="identity" placeholder="Email or username">
+<input id="password" type="password" placeholder="Password">
+
+<button class="primary" onclick="login()">Done</button>
+<button class="secondary" onclick="alert('Demo verification only')">
+Log in with verification code
+</button>
+
+<div class="forgot" onclick="alert('Demo password reset')">
+Forgot your password or username?
+</div>
+
+<div class="admin" id="admin">
+<h2>Demo Admin Panel</h2>
+<p>Only predefined demo accounts are shown.</p>
+<div id="users"></div>
+</div>
+
+<p class="note">Educational demo. No real credentials are collected.</p>
+</div>
+
+<script>
+const demoAccounts = [
+ {username:"demoUser",password:"Demo1234",email:"demo@example.com"}
+];
+
+function switchTab(type,el){
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+ el.classList.add('active');
+ document.getElementById('identity').placeholder =
+ type==='phone'?'Phone number':'Email or username';
+}
+
+function login(){
+ const user=document.getElementById('identity').value.trim();
+ const pass=document.getElementById('password').value;
+
+ const match=demoAccounts.find(x=>
+ (x.username===user || x.email===user) && x.password===pass
+ );
+
+ if(match){
+ alert('Demo login successful!');
+ document.getElementById('admin').style.display='block';
+ document.getElementById('users').innerHTML=`
+ <div class="user">
+ <b>Username:</b> ${match.username}<br>
+ <b>Email:</b> ${match.email}<br>
+ <b>Demo password:</b> ${match.password}
+ </div>`;
+ }else{
+ alert('Incorrect demo credentials.');
+ }
+}
+</script>
+</body>
+</html>
